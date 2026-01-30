@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARIORS Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B2C8C;
+            --secondary-color: #C84B8A;
+            --accent-color: #E91E63;
+            --text-dark: #2C1A3D;
+            --text-light: #ffffff;
+            --bg-light: #FFF5F8;
+            --bg-white: #ffffff;
+            --success: #4CAF50;
+            --danger: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Login Screen */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .login-box {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo img {
+            height: 80px;
+            width: auto;
+        }
+
+        .login-logo h2 {
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .error-message {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: var(--text-light);
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--text-light);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--bg-white);
+            padding: 2rem 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar nav a:hover {
+            background: var(--bg-light);
+            color: var(--accent-color);
+        }
+
+        .sidebar nav a.active {
+            background: var(--bg-light);
+            color: var(--accent-color);
+            border-left-color: var(--accent-color);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #666;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Form Elements */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 0.8rem;
+            background: #f0f0f0;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: #e0e0e0;
+            border-color: var(--accent-color);
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .file-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--text-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--text-light);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--text-light);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .data-table img {
+            max-width: 50px;
+            max-height: 50px;
+            border-radius: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-main {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <img src="logo.png" alt="WARIORS Logo">
+                <h2>Admin Panel</h2>
+                <p style="color: #666; margin-top: 0.5rem;">WARIORS Management System</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="login-error" class="error-message"></div>
+            </form>
+            <div style="margin-top: 2rem; text-align: center; color: #666; font-size: 0.9rem;">
+                <p>Default credentials:</p>
+                <p><strong>Username:</strong> admin</p>
+                <p><strong>Password:</strong> wariors2020</p>
+                <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--danger);">⚠️ Please change the password after first login</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>🔐 WARIORS Admin Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-main">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <nav>
+                    <a href="#" onclick="showSection('overview')" class="active">📊 Overview</a>
+                    <a href="#" onclick="showSection('committee')">👥 State Committee</a>
+                    <a href="#" onclick="showSection('documents')">📄 Documents</a>
+                    <a href="#" onclick="showSection('stories')">📰 Success Stories</a>
+                    <a href="#" onclick="showSection('gallery')">🖼️ Gallery</a>
+                    <a href="#" onclick="showSection('settings')">⚙️ Settings</a>
+                </nav>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Overview Section -->
+                <div id="overview-section" class="section active">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                        <p>Welcome to WARIORS Admin Panel</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="stat-committee">0</h3>
+                            <p>Committee Members</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-documents">0</h3>
+                            <p>Documents</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-stories">0</h3>
+                            <p>Success Stories</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-gallery">0</h3>
+                            <p>Gallery Images</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Quick Links</h3>
+                        <p>Manage your website content:</p>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary btn-small" onclick="showSection('committee')">Manage Committee</button>
+                            <button class="btn btn-secondary btn-small" onclick="showSection('documents')">Upload Documents</button>
+                            <button class="btn btn-secondary btn-small" onclick="showSection('stories')">Add Stories</button>
+                            <button class="btn btn-secondary btn-small" onclick="showSection('gallery')">Manage Gallery</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Website Link</h3>
+                        <p>Your website is live at: <a href="index.html" target="_blank" style="color: var(--accent-color); font-weight: bold;">index.html</a></p>
+                        <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">All changes you make here will be reflected on the main website automatically.</p>
+                    </div>
+                </div>
+
+                <!-- Committee Section -->
+                <div id="committee-section" class="section">
+                    <div class="section-header">
+                        <h2>State Committee Management</h2>
+                        <p>Add, edit, or remove committee members</p>
+                    </div>
+
+                    <div id="committee-success" class="success-message">Committee member saved successfully!</div>
+
+                    <div class="card">
+                        <h3>Add New Committee Member</h3>
+                        <form id="committee-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="member-name">Full Name *</label>
+                                    <input type="text" id="member-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="member-designation">Designation *</label>
+                                    <input type="text" id="member-designation" placeholder="e.g., President, Secretary" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="member-joining">Joining Date *</label>
+                                    <input type="text" id="member-joining" placeholder="e.g., January 2020" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="member-photo">Photo (Optional)</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="file" id="member-photo" accept="image/*">
+                                        <label for="member-photo" class="file-input-label">
+                                            📷 Click to upload photo
+                                        </label>
+                                    </div>
+                                    <div id="member-photo-preview" class="file-preview"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success">Add Member</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Current Committee Members</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th>Joining Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="committee-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Documents Section -->
+                <div id="documents-section" class="section">
+                    <div class="section-header">
+                        <h2>Documents Management</h2>
+                        <p>Upload and manage PDFs and documents</p>
+                    </div>
+
+                    <div id="documents-success" class="success-message">Document uploaded successfully!</div>
+
+                    <div class="card">
+                        <h3>Upload New Document</h3>
+                        <form id="documents-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="doc-title">Document Title *</label>
+                                    <input type="text" id="doc-title" placeholder="e.g., Annual Report 2025" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="doc-type">Document Type *</label>
+                                    <select id="doc-type" style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 8px;" required>
+                                        <option value="pdf">PDF</option>
+                                        <option value="doc">Word Document</option>
+                                        <option value="image">Image</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="doc-description">Description</label>
+                                <textarea id="doc-description" placeholder="Brief description of the document"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="doc-file">Upload File *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="doc-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                                    <label for="doc-file" class="file-input-label">
+                                        📎 Click to upload file
+                                    </label>
+                                </div>
+                                <div id="doc-file-preview" class="file-preview"></div>
+                            </div>
+                            <button type="submit" class="btn btn-success">Upload Document</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Uploaded Documents</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documents-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Success Stories Section -->
+                <div id="stories-section" class="section">
+                    <div class="section-header">
+                        <h2>Success Stories Management</h2>
+                        <p>Add inspiring stories and newspaper clippings</p>
+                    </div>
+
+                    <div id="stories-success" class="success-message">Success story added!</div>
+
+                    <div class="card">
+                        <h3>Add New Success Story</h3>
+                        <form id="stories-form">
+                            <div class="form-group">
+                                <label for="story-title">Story Title *</label>
+                                <input type="text" id="story-title" placeholder="e.g., From Homemaker to Entrepreneur" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="story-type">Story Type *</label>
+                                <select id="story-type" style="width: 100%; padding: 0.8rem; border: 2px solid #ddd; border-radius: 8px;" required>
+                                    <option value="testimonial">Testimonial</option>
+                                    <option value="newspaper">Newspaper Clipping</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="story-content">Story Content *</label>
+                                <textarea id="story-content" placeholder="Write the full story or description..." style="min-height: 150px;" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="story-image">Image (Optional for testimonials, Required for newspaper clippings)</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="story-image" accept="image/*">
+                                    <label for="story-image" class="file-input-label">
+                                        📷 Click to upload image
+                                    </label>
+                                </div>
+                                <div id="story-image-preview" class="file-preview"></div>
+                            </div>
+                            <button type="submit" class="btn btn-success">Add Story</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Published Stories</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Content Preview</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stories-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gallery Section -->
+                <div id="gallery-section" class="section">
+                    <div class="section-header">
+                        <h2>Gallery Management</h2>
+                        <p>Upload and manage activity photos</p>
+                    </div>
+
+                    <div id="gallery-success" class="success-message">Image uploaded successfully!</div>
+
+                    <div class="card">
+                        <h3>Upload New Images</h3>
+                        <form id="gallery-form">
+                            <div class="form-group">
+                                <label for="gallery-title">Image Title *</label>
+                                <input type="text" id="gallery-title" placeholder="e.g., Community Event 2025" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gallery-description">Description</label>
+                                <textarea id="gallery-description" placeholder="Brief description of the event or activity"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="gallery-image">Upload Image *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="gallery-image" accept="image/*" required>
+                                    <label for="gallery-image" class="file-input-label">
+                                        📷 Click to upload image
+                                    </label>
+                                </div>
+                                <div id="gallery-image-preview" class="file-preview"></div>
+                            </div>
+                            <button type="submit" class="btn btn-success">Upload Image</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Gallery Images</h3>
+                        <div id="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;"></div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings-section" class="section">
+                    <div class="section-header">
+                        <h2>Settings</h2>
+                        <p>Manage admin credentials and system settings</p>
+                    </div>
+
+                    <div id="settings-success" class="success-message">Settings updated successfully!</div>
+
+                    <div class="card">
+                        <h3>Change Password</h3>
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label for="current-password">Current Password *</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password *</label>
+                                <input type="password" id="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password *</label>
+                                <input type="password" id="confirm-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">Update Password</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>System Information</h3>
+                        <p><strong>Version:</strong> 1.0.0</p>
+                        <p><strong>Last Login:</strong> <span id="last-login">N/A</span></p>
+                        <p style="margin-top: 1rem; color: #666;">All data is stored locally in your browser's localStorage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize admin credentials
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'wariors2020'
+        };
+
+        // Check if already logged in
+        if (localStorage.getItem('wariors_admin_logged_in') === 'true') {
+            showDashboard();
+            updateStats();
+            loadAllData();
+        }
+
+        // Login Form
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const storedUsername = localStorage.getItem('wariors_admin_username') || ADMIN_CREDENTIALS.username;
+            const storedPassword = localStorage.getItem('wariors_admin_password') || ADMIN_CREDENTIALS.password;
+
+            if (username === storedUsername && password === storedPassword) {
+                localStorage.setItem('wariors_admin_logged_in', 'true');
+                localStorage.setItem('wariors_last_login', new Date().toLocaleString());
+                showDashboard();
+                updateStats();
+                loadAllData();
+            } else {
+                document.getElementById('login-error').textContent = 'Invalid username or password';
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('last-login').textContent = localStorage.getItem('wariors_last_login') || 'N/A';
+        }
+
+        function logout() {
+            localStorage.removeItem('wariors_admin_logged_in');
+            location.reload();
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Update statistics
+        function updateStats() {
+            const committee = JSON.parse(localStorage.getItem('wariors_committee') || '[]');
+            const documents = JSON.parse(localStorage.getItem('wariors_documents') || '[]');
+            const stories = JSON.parse(localStorage.getItem('wariors_stories') || '[]');
+            const gallery = JSON.parse(localStorage.getItem('wariors_gallery') || '[]');
+
+            document.getElementById('stat-committee').textContent = committee.length;
+            document.getElementById('stat-documents').textContent = documents.length;
+            document.getElementById('stat-stories').textContent = stories.length;
+            document.getElementById('stat-gallery').textContent = gallery.length;
+        }
+
+        // Committee Management
+        document.getElementById('member-photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('member-photo-preview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('committee-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const member = {
+                id: Date.now(),
+                name: document.getElementById('member-name').value,
+                designation: document.getElementById('member-designation').value,
+                joiningDate: document.getElementById('member-joining').value,
+                photo: document.getElementById('member-photo-preview').querySelector('img')?.src || ''
+            };
+
+            const committee = JSON.parse(localStorage.getItem('wariors_committee') || '[]');
+            committee.push(member);
+            localStorage.setItem('wariors_committee', JSON.stringify(committee));
+
+            showSuccess('committee-success');
+            this.reset();
+            document.getElementById('member-photo-preview').innerHTML = '';
+            loadCommittee();
+            updateStats();
+        });
+
+        function loadCommittee() {
+            const committee = JSON.parse(localStorage.getItem('wariors_committee') || '[]');
+            const tbody = document.getElementById('committee-list');
+            
+            tbody.innerHTML = committee.map(member => `
+                <tr>
+                    <td>${member.photo ? `<img src="${member.photo}" alt="${member.name}">` : '👤'}</td>
+                    <td>${member.name}</td>
+                    <td>${member.designation}</td>
+                    <td>${member.joiningDate}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-danger btn-small" onclick="deleteCommittee(${member.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteCommittee(id) {
+            if (confirm('Are you sure you want to remove this member?')) {
+                let committee = JSON.parse(localStorage.getItem('wariors_committee') || '[]');
+                committee = committee.filter(m => m.id !== id);
+                localStorage.setItem('wariors_committee', JSON.stringify(committee));
+                loadCommittee();
+                updateStats();
+            }
+        }
+
+        // Documents Management
+        document.getElementById('doc-file').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('doc-file-preview').innerHTML = `<p>✓ ${file.name} selected</p>`;
+            }
+        });
+
+        document.getElementById('documents-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const file = document.getElementById('doc-file').files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const doc = {
+                    id: Date.now(),
+                    title: document.getElementById('doc-title').value,
+                    type: document.getElementById('doc-type').value,
+                    description: document.getElementById('doc-description').value,
+                    url: e.target.result,
+                    filename: file.name
+                };
+
+                const documents = JSON.parse(localStorage.getItem('wariors_documents') || '[]');
+                documents.push(doc);
+                localStorage.setItem('wariors_documents', JSON.stringify(documents));
+
+                showSuccess('documents-success');
+                document.getElementById('documents-form').reset();
+                document.getElementById('doc-file-preview').innerHTML = '';
+                loadDocuments();
+                updateStats();
+            };
+            
+            reader.readAsDataURL(file);
+        });
+
+        function loadDocuments() {
+            const documents = JSON.parse(localStorage.getItem('wariors_documents') || '[]');
+            const tbody = document.getElementById('documents-list');
+            
+            tbody.innerHTML = documents.map(doc => `
+                <tr>
+                    <td>${doc.title}</td>
+                    <td>${doc.type.toUpperCase()}</td>
+                    <td>${doc.description}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="${doc.url}" download="${doc.filename}" class="btn btn-secondary btn-small">Download</a>
+                            <button class="btn btn-danger btn-small" onclick="deleteDocument(${doc.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteDocument(id) {
+            if (confirm('Are you sure you want to delete this document?')) {
+                let documents = JSON.parse(localStorage.getItem('wariors_documents') || '[]');
+                documents = documents.filter(d => d.id !== id);
+                localStorage.setItem('wariors_documents', JSON.stringify(documents));
+                loadDocuments();
+                updateStats();
+            }
+        }
+
+        // Success Stories Management
+        document.getElementById('story-image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('story-image-preview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('stories-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const story = {
+                id: Date.now(),
+                title: document.getElementById('story-title').value,
+                type: document.getElementById('story-type').value,
+                content: document.getElementById('story-content').value,
+                image: document.getElementById('story-image-preview').querySelector('img')?.src || ''
+            };
+
+            const stories = JSON.parse(localStorage.getItem('wariors_stories') || '[]');
+            stories.push(story);
+            localStorage.setItem('wariors_stories', JSON.stringify(stories));
+
+            showSuccess('stories-success');
+            this.reset();
+            document.getElementById('story-image-preview').innerHTML = '';
+            loadStories();
+            updateStats();
+        });
+
+        function loadStories() {
+            const stories = JSON.parse(localStorage.getItem('wariors_stories') || '[]');
+            const tbody = document.getElementById('stories-list');
+            
+            tbody.innerHTML = stories.map(story => `
+                <tr>
+                    <td>${story.image ? `<img src="${story.image}" alt="${story.title}">` : '-'}</td>
+                    <td>${story.title}</td>
+                    <td>${story.type}</td>
+                    <td>${story.content.substring(0, 100)}...</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-danger btn-small" onclick="deleteStory(${story.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteStory(id) {
+            if (confirm('Are you sure you want to delete this story?')) {
+                let stories = JSON.parse(localStorage.getItem('wariors_stories') || '[]');
+                stories = stories.filter(s => s.id !== id);
+                localStorage.setItem('wariors_stories', JSON.stringify(stories));
+                loadStories();
+                updateStats();
+            }
+        }
+
+        // Gallery Management
+        document.getElementById('gallery-image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('gallery-image-preview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('gallery-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const image = {
+                id: Date.now(),
+                title: document.getElementById('gallery-title').value,
+                description: document.getElementById('gallery-description').value,
+                url: document.getElementById('gallery-image-preview').querySelector('img')?.src || ''
+            };
+
+            const gallery = JSON.parse(localStorage.getItem('wariors_gallery') || '[]');
+            gallery.push(image);
+            localStorage.setItem('wariors_gallery', JSON.stringify(gallery));
+
+            showSuccess('gallery-success');
+            this.reset();
+            document.getElementById('gallery-image-preview').innerHTML = '';
+            loadGallery();
+            updateStats();
+        });
+
+        function loadGallery() {
+            const gallery = JSON.parse(localStorage.getItem('wariors_gallery') || '[]');
+            const container = document.getElementById('gallery-grid');
+            
+            container.innerHTML = gallery.map(image => `
+                <div style="position: relative;">
+                    <img src="${image.url}" alt="${image.title}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+                    <div style="padding: 0.5rem;">
+                        <strong>${image.title}</strong>
+                        <p style="font-size: 0.9rem; color: #666;">${image.description}</p>
+                        <button class="btn btn-danger btn-small" onclick="deleteGallery(${image.id})" style="width: 100%; margin-top: 0.5rem;">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteGallery(id) {
+            if (confirm('Are you sure you want to delete this image?')) {
+                let gallery = JSON.parse(localStorage.getItem('wariors_gallery') || '[]');
+                gallery = gallery.filter(g => g.id !== id);
+                localStorage.setItem('wariors_gallery', JSON.stringify(gallery));
+                loadGallery();
+                updateStats();
+            }
+        }
+
+        // Password Change
+        document.getElementById('password-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            const storedPassword = localStorage.getItem('wariors_admin_password') || ADMIN_CREDENTIALS.password;
+
+            if (currentPassword !== storedPassword) {
+                alert('Current password is incorrect!');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match!');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+
+            localStorage.setItem('wariors_admin_password', newPassword);
+            showSuccess('settings-success');
+            this.reset();
+        });
+
+        function showSuccess(id) {
+            const el = document.getElementById(id);
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3000);
+        }
+
+        function loadAllData() {
+            loadCommittee();
+            loadDocuments();
+            loadStories();
+            loadGallery();
+        }
+    </script>
+</body>
+</html>

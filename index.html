@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARIORS - Women Empowerment NGO in Assam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B2C8C;
+            --secondary-color: #C84B8A;
+            --accent-color: #E91E63;
+            --text-dark: #2C1A3D;
+            --text-light: #ffffff;
+            --bg-light: #FFF5F8;
+            --bg-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 0.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        nav .logo-img {
+            height: 60px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        nav .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(139, 44, 140, 0.9), rgba(200, 75, 138, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23C84B8A" width="1200" height="600"/><path fill="%238B2C8C" opacity="0.3" d="M0 300L50 283.3C100 266.7 200 233.3 300 233.3C400 233.3 500 266.7 600 283.3C700 300 800 300 900 283.3C1000 266.7 1100 233.3 1150 216.7L1200 200V600H1150C1100 600 1000 600 900 600C800 600 700 600 600 600C500 600 400 600 300 600C200 600 100 600 50 600H0V300Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--text-light);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-white);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            color: var(--text-dark);
+            margin-top: 0.5rem;
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 3rem;
+        }
+
+        .program-content {
+            padding: 1.5rem;
+        }
+
+        .program-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Committee Section */
+        .committee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .committee-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .committee-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .committee-photo {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .committee-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .committee-info {
+            padding: 1.5rem;
+        }
+
+        .committee-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .committee-designation {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .committee-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Success Stories with Newspaper Clippings */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .story-card.newspaper {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 1.5rem;
+        }
+
+        .story-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .story-quote {
+            font-style: italic;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+            font-size: 1.05rem;
+        }
+
+        /* Documents Section */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .document-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .document-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .document-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            margin-top: 1rem;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-item strong {
+            min-width: 80px;
+        }
+
+        .contact-form {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-info {
+            margin-bottom: 2rem;
+        }
+
+        .footer-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Admin Button */
+        .admin-login-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 999;
+        }
+
+        .admin-login-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .programs-grid,
+            .stories-grid,
+            .gallery-grid,
+            .committee-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-login-btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 120px 1rem 80px;
+            }
+
+            nav .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            nav .logo-img {
+                height: 50px;
+            }
+
+            nav .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.png" alt="WARIORS Logo" class="logo-img">
+                <div class="logo-text">WARIORS</div>
+            </div>
+            <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+            <ul id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#committee">Committee</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#stories">Success Stories</a></li>
+                <li><a href="#documents">Documents</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Empowering Women, Transforming Lives</h1>
+        <p>WARIORS is dedicated to women empowerment across Assam through skill training, education, and community support since 2020</p>
+        <a href="#contact" class="cta-button">Join Our Mission</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About WARIORS</h2>
+            <p class="section-subtitle">Building a stronger, more empowered community in Assam</p>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="WhatsApp_Image_2026-01-30_at_8_03_46_PM.jpeg" alt="WARIORS Team">
+                </div>
+                <div class="about-text">
+                    <p><strong>Women Awareness and Rural Invigorate Organisation cum Radiant Society (WARIORS)</strong> was established in 2020 with a vision to empower women across Assam. We believe that when women are empowered, entire communities thrive.</p>
+                    
+                    <p>Based in Biswanath, our organization works tirelessly to provide free services and programs that uplift women through skill development, education, healthcare support, and community initiatives including blood donation drives.</p>
+                    
+                    <p>Our dedicated team of volunteers and professionals work together to create opportunities, break barriers, and inspire change. We are officially registered (Rs/BCH/268/05/OF 2021-22) and committed to transparency and impact in all our initiatives.</p>
+                    
+                    <p><strong>Our Vision:</strong> A society where every woman has equal opportunities to grow, succeed, and lead.</p>
+                    
+                    <p><strong>Our Mission:</strong> To empower women through education, skill training, and community support programs that create lasting positive change.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Years of Impact</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free Services</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Lives Touched</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Commitment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="container">
+            <h2>Our Programs</h2>
+            <p class="section-subtitle">Comprehensive initiatives for holistic empowerment</p>
+            
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image">💪</div>
+                    <div class="program-content">
+                        <h3>Women Empowerment</h3>
+                        <p>Comprehensive programs focused on building confidence, leadership skills, and self-reliance among women. We provide mentorship, workshops, and resources to help women recognize their potential and achieve their goals.</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🎓</div>
+                    <div class="program-content">
+                        <h3>Skill Training</h3>
+                        <p>Free vocational training programs including tailoring, handicrafts, computer literacy, digital marketing, and entrepreneurship. We equip women with marketable skills for financial independence.</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🩸</div>
+                    <div class="program-content">
+                        <h3>Blood Donation Drives</h3>
+                        <p>Regular blood donation camps to support community health. We organize awareness programs and facilitate voluntary blood donation to save lives across Assam.</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">👥</div>
+                    <div class="program-content">
+                        <h3>Community Projects</h3>
+                        <p>Various community-focused initiatives including health awareness camps, educational support, women's safety programs, and social welfare activities that benefit the entire community.</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">💼</div>
+                    <div class="program-content">
+                        <h3>Entrepreneurship Support</h3>
+                        <p>Guidance and support for women entrepreneurs including business planning, market linkages, and access to resources. We help women start and grow sustainable businesses.</p>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">🤝</div>
+                    <div class="program-content">
+                        <h3>Awareness & Advocacy</h3>
+                        <p>Programs focused on women's rights, health awareness, education advocacy, and social issues. We work to create awareness and drive positive social change in communities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- State Committee Section -->
+    <section id="committee">
+        <div class="container">
+            <h2>State Committee</h2>
+            <p class="section-subtitle">Meet our dedicated team leading WARIORS</p>
+            
+            <div id="committee-container" class="committee-grid">
+                <!-- Committee members will be loaded dynamically -->
+                <div class="committee-card">
+                    <div class="committee-photo">👤</div>
+                    <div class="committee-info">
+                        <div class="committee-name">Sample Member 1</div>
+                        <div class="committee-designation">President</div>
+                        <div class="committee-date">Joined: January 2020</div>
+                    </div>
+                </div>
+                <div class="committee-card">
+                    <div class="committee-photo">👤</div>
+                    <div class="committee-info">
+                        <div class="committee-name">Sample Member 2</div>
+                        <div class="committee-designation">Vice President</div>
+                        <div class="committee-date">Joined: January 2020</div>
+                    </div>
+                </div>
+                <div class="committee-card">
+                    <div class="committee-photo">👤</div>
+                    <div class="committee-info">
+                        <div class="committee-name">Sample Member 3</div>
+                        <div class="committee-designation">Secretary</div>
+                        <div class="committee-date">Joined: March 2020</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: var(--secondary-color); font-style: italic;">Committee members are managed through the admin panel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Our Activities</h2>
+            <p class="section-subtitle">Glimpses of our work in the community</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2026-01-30_at_8_03_46_PM.jpeg" alt="Team Photo">
+                    <div class="gallery-overlay">
+                        <h3>WARIORS Team</h3>
+                        <p>Our dedicated team working for women empowerment</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2026-01-30_at_8_03_47_PM.jpeg" alt="Community Event">
+                    <div class="gallery-overlay">
+                        <h3>Community Program</h3>
+                        <p>Engaging with children and community members</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp_Image_2026-01-30_at_8_08_07_PM.jpeg" alt="Distribution Drive">
+                    <div class="gallery-overlay">
+                        <h3>Distribution Drive</h3>
+                        <p>Providing essential items to those in need</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories with Newspaper Clippings -->
+    <section id="stories">
+        <div class="container">
+            <h2>Success Stories & Media Coverage</h2>
+            <p class="section-subtitle">Real lives transformed, recognized by the community</p>
+            
+            <div class="stories-grid">
+                <!-- Newspaper Clippings -->
+                <div class="story-card newspaper">
+                    <div class="story-image">
+                        <img src="WhatsApp_Image_2026-01-30_at_8_02_35_PM.jpeg" alt="Newspaper Coverage 1">
+                    </div>
+                    <div class="story-content">
+                        <h3>Media Recognition</h3>
+                        <p>WARIORS' initiatives for elderly care and free service distribution covered by local newspapers, highlighting our commitment to community welfare.</p>
+                    </div>
+                </div>
+
+                <div class="story-card newspaper">
+                    <div class="story-image">
+                        <img src="WhatsApp_Image_2026-01-30_at_8_02_36_PM.jpeg" alt="Newspaper Coverage 2">
+                    </div>
+                    <div class="story-content">
+                        <h3>Community Impact</h3>
+                        <p>Recognition of our new organizational initiatives and community-focused programs aimed at empowering women in rural Assam.</p>
+                    </div>
+                </div>
+
+                <div class="story-card newspaper">
+                    <div class="story-image">
+                        <img src="WhatsApp_Image_2026-01-30_at_8_02_37_PM.jpeg" alt="Newspaper Coverage 3">
+                    </div>
+                    <div class="story-content">
+                        <h3>Women's Rights Advocacy</h3>
+                        <p>Media coverage of our women's rights workshop and advocacy programs in Biswanath district.</p>
+                    </div>
+                </div>
+
+                <div class="story-card newspaper">
+                    <div class="story-image">
+                        <img src="WhatsApp_Image_2026-01-30_at_8_02_38_PM.jpeg" alt="Newspaper Coverage 4">
+                    </div>
+                    <div class="story-content">
+                        <h3>Winter Relief Program</h3>
+                        <p>Recognition for our winter relief distribution program in Nalbari district, providing warm clothing to those in need.</p>
+                    </div>
+                </div>
+
+                <!-- Regular Success Stories -->
+                <div class="story-card">
+                    <div class="story-content">
+                        <h3>From Homemaker to Entrepreneur</h3>
+                        <p class="story-quote">"WARIORS gave me the skills and confidence to start my own tailoring business. Today, I support my family and employ three other women from my village."</p>
+                        <p>— Priya D., Biswanath</p>
+                        <p>After completing our vocational training program, Priya established a successful tailoring unit and now mentors other women in her community.</p>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-content">
+                        <h3>Breaking Digital Barriers</h3>
+                        <p class="story-quote">"The computer training program opened a whole new world for me. I can now work remotely and contribute to my household while caring for my children."</p>
+                        <p>— Rina S., Sonitpur</p>
+                        <p>Rina learned digital skills through our program and now works as a freelance data entry professional, earning a stable income from home.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-size: 1.2rem; color: var(--primary-color);"><strong>These are just a few of the many lives transformed by WARIORS. Every woman's story inspires us to do more.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section id="documents">
+        <div class="container">
+            <h2>Documents & Resources</h2>
+            <p class="section-subtitle">Access important documents and resources</p>
+            
+            <div id="documents-container" class="documents-grid">
+                <div class="document-card">
+                    <div class="document-icon">📄</div>
+                    <h3>Registration Certificate</h3>
+                    <p>Official registration document: Rs/BCH/268/05/OF 2021-22</p>
+                    <a href="#" class="download-button">Download PDF</a>
+                </div>
+                <div class="document-card">
+                    <div class="document-icon">📊</div>
+                    <h3>Annual Report 2025</h3>
+                    <p>Our activities and impact in the past year</p>
+                    <a href="#" class="download-button">Download PDF</a>
+                </div>
+                <div class="document-card">
+                    <div class="document-icon">📋</div>
+                    <h3>Program Guidelines</h3>
+                    <p>Information about our various programs</p>
+                    <a href="#" class="download-button">Download PDF</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: var(--secondary-color); font-style: italic;">Documents are managed and updated through the admin panel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="section-subtitle">Join us in our mission to empower women across Assam</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <strong>📍 Address:</strong>
+                        <span>Biswanath, Assam, India</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <strong>📞 Phone:</strong>
+                        <span>6003524317</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <strong>📧 Email:</strong>
+                        <span>warriorsorganisation422@gmail.com</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <strong>🏛️ Registration:</strong>
+                        <span>Rs/BCH/268/05/OF 2021-22</span>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                        <h4 style="margin-bottom: 1rem;">Ways to Support Us:</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;">✓ Volunteer with us</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Donate resources or funds</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Partner with us</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Spread awareness</li>
+                            <li style="margin-bottom: 0.5rem;">✓ Attend our programs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Send Us a Message</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3 style="color: var(--text-light); margin-bottom: 1rem;">WARIORS</h3>
+                <p>Women Awareness and Rural Invigorate Organisation cum Radiant Society</p>
+                <p>Biswanath, Assam, India</p>
+                <p>Registration: Rs/BCH/268/05/OF 2021-22</p>
+            </div>
+            <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                © 2020-2026 WARIORS. All rights reserved. | Empowering Women, Building Communities
+            </p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Button -->
+    <a href="admin.html" class="admin-login-btn">🔐 Admin Login</a>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('nav-menu').classList.remove('active');
+                }
+            });
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value
+            };
+            
+            const subject = encodeURIComponent('Message from WARIORS Website');
+            const body = encodeURIComponent(
+                `Name: ${formData.name}\n` +
+                `Email: ${formData.email}\n` +
+                `Phone: ${formData.phone}\n\n` +
+                `Message:\n${formData.message}`
+            );
+            
+            window.location.href = `mailto:warriorsorganisation422@gmail.com?subject=${subject}&body=${body}`;
+            
+            alert('Thank you for contacting WARIORS! Your default email client will open to send the message.');
+            event.target.reset();
+        }
+
+        // Load committee members from localStorage
+        function loadCommittee() {
+            const committeeData = localStorage.getItem('wariors_committee');
+            if (committeeData) {
+                const members = JSON.parse(committeeData);
+                const container = document.getElementById('committee-container');
+                
+                if (members.length > 0) {
+                    container.innerHTML = '';
+                    members.forEach(member => {
+                        const card = document.createElement('div');
+                        card.className = 'committee-card';
+                        card.innerHTML = `
+                            <div class="committee-photo">
+                                ${member.photo ? `<img src="${member.photo}" alt="${member.name}">` : '👤'}
+                            </div>
+                            <div class="committee-info">
+                                <div class="committee-name">${member.name}</div>
+                                <div class="committee-designation">${member.designation}</div>
+                                <div class="committee-date">Joined: ${member.joiningDate}</div>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        // Load documents from localStorage
+        function loadDocuments() {
+            const documentsData = localStorage.getItem('wariors_documents');
+            if (documentsData) {
+                const documents = JSON.parse(documentsData);
+                const container = document.getElementById('documents-container');
+                
+                if (documents.length > 0) {
+                    container.innerHTML = '';
+                    documents.forEach(doc => {
+                        const card = document.createElement('div');
+                        card.className = 'document-card';
+                        card.innerHTML = `
+                            <div class="document-icon">${doc.type === 'pdf' ? '📄' : '📋'}</div>
+                            <h3>${doc.title}</h3>
+                            <p>${doc.description}</p>
+                            <a href="${doc.url}" class="download-button" download>Download ${doc.type.toUpperCase()}</a>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCommittee();
+            loadDocuments();
+        });
+
+        // Navigation active state
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.opacity = '1';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.opacity = '0.7';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
